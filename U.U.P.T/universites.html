@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universités - U.U.P.T</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .universities-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .universities-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .universities-header h2 {
+        font-size: 36px;
+        margin-bottom: 10px;
+        color: var(--accent-color);
+      }
+
+      .universities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .university-card {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color) 0%,
+          var(--primary-color) 100%
+        );
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        border: 2px solid transparent;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .university-card:hover {
+        border-color: var(--accent-color);
+        transform: translateY(-15px);
+        box-shadow: 0 20px 50px rgba(255, 107, 53, 0.3);
+      }
+
+      .university-header {
+        background-color: var(--accent-color);
+        padding: 30px;
+        text-align: center;
+        color: white;
+      }
+
+      .university-logo {
+        font-size: 60px;
+        margin-bottom: 10px;
+      }
+
+      .university-name {
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .university-body {
+        padding: 20px;
+      }
+
+      .university-info {
+        margin: 15px 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .university-info-label {
+        color: var(--accent-color);
+        font-weight: bold;
+        min-width: 100px;
+      }
+
+      .university-info-value {
+        color: #ccc;
+      }
+
+      .university-programs {
+        margin: 20px 0;
+        padding-top: 20px;
+        border-top: 1px solid var(--primary-color);
+      }
+
+      .university-programs h4 {
+        color: var(--accent-color);
+        margin-bottom: 10px;
+      }
+
+      .program-tag {
+        display: inline-block;
+        background-color: rgba(255, 107, 53, 0.2);
+        color: var(--accent-color);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 5px 5px 5px 0;
+      }
+
+      .university-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .university-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: bold;
+      }
+
+      .btn-contact {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+      .btn-contact:hover {
+        background-color: #ff5722;
+      }
+
+      .btn-visit {
+        background-color: transparent;
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+      }
+
+      .btn-visit:hover {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+      .search-section {
+        margin-bottom: 40px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .search-input {
+        flex: 1;
+        min-width: 200px;
+        padding: 12px 15px;
+        border: 2px solid var(--secondary-color);
+        border-radius: var(--border-radius);
+        background-color: var(--primary-color);
+        color: white;
+        font-size: 14px;
+      }
+
+      .search-input::placeholder {
+        color: #999;
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+      }
+
+      .filter-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 10px 20px;
+        background-color: var(--secondary-color);
+        border: 2px solid transparent;
+        color: white;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: bold;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        border-color: var(--accent-color);
+        background-color: var(--accent-color);
+      }
+
+      .stats-overview {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color) 0%,
+          var(--primary-color) 100%
+        );
+        border-radius: var(--border-radius);
+        padding: 30px;
+        margin-bottom: 50px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 36px;
+        color: var(--accent-color);
+        font-weight: bold;
+      }
+
+      .stat-label {
+        color: #aaa;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .universities-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .search-section {
+          flex-direction: column;
+        }
+
+        .search-input {
+          min-width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img
+            src="WhatsApp Image 2026-05-08 at 22.00.18.jpeg"
+            alt="Logo U.U.P.T"
+          />
+          <div class="logo-text">
+            <h1>U.U.P.T</h1>
+            <p>Universités Partenaires</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Accueil</a>
+          <a href="activites.html">Activités</a>
+          <a href="universites.html">Universités</a>
+        </nav>
+        <div class="header-right">
+          <button
+            class="btn-connexion"
+            data-role="logged-in"
+            onclick="logout()"
+            style="display: none"
+          >
+            Déconnexion
+          </button>
+          <button
+            class="btn-connexion"
+            data-role="guest"
+            onclick="openLoginModal()"
+          >
+            Connexion
+          </button>
+          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="universities-container">
+      <div class="universities-header">
+        <h2>🏫 Nos Universités Partenaires</h2>
+        <p>
+          Découvrez les universités privées de Thiès faisant partie de l'U.U.P.T
+        </p>
+      </div>
+
+      <!-- STATISTIQUES -->
+      <div class="stats-overview">
+        <div class="stat-item">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Universités</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1500+</div>
+          <div class="stat-label">Étudiants</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Programmes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Mobilité</div>
+        </div>
+      </div>
+
+      <!-- RECHERCHE ET FILTRES -->
+      <div class="search-section">
+        <input
+          type="text"
+          class="search-input"
+          id="search-input"
+          placeholder="Rechercher une université..."
+        />
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="filterUniversities('all')">
+            Toutes
+          </button>
+          <button class="filter-btn" onclick="filterUniversities('public')">
+            Publiques
+          </button>
+          <button class="filter-btn" onclick="filterUniversities('private')">
+            Privées
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTE DES UNIVERSITÉS -->
+      <div class="universities-grid" id="universities-grid"></div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Connexion</h2>
+        <form onsubmit="handleLogin(event)">
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Mot de passe" required />
+          <select name="role">
+            <option value="membre">Membre</option>
+            <option value="bureau">Bureau</option>
+            <option value="president">Président</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Se Connecter</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script>
+      const universities = [
+        {
+          name: "Institut Supérieur de Thiès (IST)",
+          logo: "🏫",
+          type: "private",
+          founded: "2010",
+          students: 400,
+          programs: ["Informatique", "Commerce", "Gestion"],
+          location: "Centre-Ville, Thiès",
+          contact: "info@ist.sn",
+          phone: "+221 77 123 45 67",
+          description:
+            "L'IST est une institution leader en informatique et commerce.",
+        },
+        {
+          name: "Université Privée de Thiès (UPT)",
+          logo: "📚",
+          type: "private",
+          founded: "2012",
+          students: 350,
+          programs: ["Droit", "Lettres", "Sciences Humaines"],
+          location: "Quartier Nord, Thiès",
+          contact: "contact@upt.sn",
+          phone: "+221 77 234 56 78",
+          description:
+            "UPT excelle dans les formations juridiques et humanitaires.",
+        },
+        {
+          name: "Institut de Management et Affaires (IMA)",
+          logo: "💼",
+          type: "private",
+          founded: "2015",
+          students: 280,
+          programs: ["Management", "Marketing", "RH"],
+          location: "Thiès Centre, Thiès",
+          contact: "hello@ima.sn",
+          phone: "+221 77 345 67 89",
+          description: "IMA forme les futurs leaders du management sénégalais.",
+        },
+        {
+          name: "École Supérieure d'Ingénierie (ESI)",
+          logo: "⚙️",
+          type: "private",
+          founded: "2008",
+          students: 320,
+          programs: ["Génie Civil", "Électronique", "Mécanique"],
+          location: "Zone Industrielle, Thiès",
+          contact: "info@esi.sn",
+          phone: "+221 77 456 78 90",
+          description: "ESI prépare les ingénieurs de demain avec excellence.",
+        },
+        {
+          name: "Campus International de Thiès (CIT)",
+          logo: "🌍",
+          type: "private",
+          founded: "2011",
+          students: 380,
+          programs: ["Commerce International", "Langues", "Tourisme"],
+          location: "Plateau, Thiès",
+          contact: "contact@cit.sn",
+          phone: "+221 77 567 89 01",
+          description: "CIT offre une formation tournée vers l'international.",
+        },
+      ];
+
+      let currentFilter = "all";
+
+      function displayUniversities(unis = universities) {
+        const grid = document.getElementById("universities-grid");
+        grid.innerHTML = "";
+
+        unis.forEach((uni) => {
+          if (currentFilter !== "all" && uni.type !== currentFilter) return;
+
+          const html = `
+                    <div class="university-card">
+                        <div class="university-header">
+                            <div class="university-logo">${uni.logo}</div>
+                            <div class="university-name">${uni.name}</div>
+                        </div>
+                        <div class="university-body">
+                            <p style="color: #AAA; font-size: 14px; margin-bottom: 15px;">${uni.description}</p>
+                            
+                            <div class="university-info">
+                                <span class="university-info-label">📍 Lieu:</span>
+                                <span class="university-info-value">${uni.location}</span>
+                            </div>
+                            
+                            <div class="university-info">
+                                <span class="university-info-label">👥 Étudiants:</span>
+                                <span class="university-info-value">${uni.students}</span>
+                            </div>
+                            
+                            <div class="university-info">
+                                <span class="university-info-label">📅 Fondée:</span>
+                                <span class="university-info-value">${uni.founded}</span>
+                            </div>
+
+                            <div class="university-programs">
+                                <h4>📚 Programmes:</h4>
+                                ${uni.programs.map((p) => `<span class="program-tag">${p}</span>`).join("")}
+                            </div>
+
+                            <div class="university-actions">
+                                <button class="university-btn btn-contact" onclick="contactUniversity('${uni.name}', '${uni.contact}')">📧 Contacter</button>
+                                <button class="university-btn btn-visit" onclick="visitWebsite('${uni.name}')">🌐 Visiter</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          grid.innerHTML += html;
+        });
+      }
+
+      function filterUniversities(type) {
+        currentFilter = type;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+        displayUniversities();
+      }
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = universities.filter(
+          (uni) =>
+            uni.name.toLowerCase().includes(query) ||
+            uni.programs.some((p) => p.toLowerCase().includes(query)),
+        );
+        displayUniversities(filtered);
+      });
+
+      function contactUniversity(name, email) {
+        showNotification(`Contact: ${email}`, "info");
+      }
+
+      function visitWebsite(name) {
+        showNotification(`Site de ${name} - Bientôt disponible`, "info");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        displayUniversities();
+      });
+    </script>
+  </body>
+</html>

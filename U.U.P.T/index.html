@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>U.U.P.T - Union des Universités Privées de Thiès</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img
+            src="WhatsApp Image 2026-05-08 at 22.00.18.jpeg"
+            alt="Logo U.U.P.T"
+          />
+          <div class="logo-text">
+            <h1>U.U.P.T</h1>
+            <p>Union des Universités Privées</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#accueil">Accueil</a>
+          <a href="#apropos">À Propos</a>
+          <a href="activites.html">Activités</a>
+          <a href="universites.html">Universités</a>
+          <a href="#membres">Membres</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-right">
+          <span
+            data-user-info
+            style="
+              margin-right: 15px;
+              font-size: 12px;
+              color: #aaa;
+              display: none;
+            "
+          ></span>
+          <button
+            class="btn-connexion"
+            data-role="guest"
+            onclick="openLoginModal()"
+          >
+            Connexion
+          </button>
+          <button
+            class="btn-connexion"
+            data-role="logged-in"
+            onclick="logout()"
+            style="display: none"
+          >
+            Déconnexion
+          </button>
+          <a
+            href="dashboard.html"
+            data-role="logged-in"
+            class="btn-connexion"
+            style="
+              display: none;
+              text-decoration: none;
+              background-color: transparent;
+              border: 1px solid var(--accent-color);
+            "
+            >Tableau de Bord</a
+          >
+          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="accueil" class="hero">
+      <div class="hero-content">
+        <h2>Bienvenue à l'U.U.P.T</h2>
+        <p>
+          Unissons les étudiants, partageons les expériences, créons une
+          communauté dynamique
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToSection('#apropos')">
+            En savoir plus
+          </button>
+          <button class="btn btn-secondary" onclick="openLoginModal()">
+            Rejoindre
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section id="apropos" class="apropos">
+      <div class="container">
+        <h2>À Propos de l'U.U.P.T</h2>
+        <div class="apropos-grid">
+          <div class="card">
+            <h3>🎯 Notre Mission</h3>
+            <p>
+              Réunir les étudiants des universités privées de Thiès pour
+              favoriser l'entraide, l'échange d'idées et la collaboration
+              académique.
+            </p>
+          </div>
+          <div class="card">
+            <h3>👁️ Notre Vision</h3>
+            <p>
+              Créer une communauté solidaire et dynamique où chaque étudiant
+              peut s'exprimer, apprendre et grandir ensemble.
+            </p>
+          </div>
+          <div class="card">
+            <h3>🎓 Nos Objectifs</h3>
+            <p>
+              Centraliser les informations importantes, faciliter la
+              communication et organiser des activités enrichissantes pour tous.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION STATISTIQUES -->
+    <section class="statistiques">
+      <div class="container">
+        <h2>Nos Chiffres</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3 class="stat-number">1500+</h3>
+            <p>Membres Actifs</p>
+          </div>
+          <div class="stat-card">
+            <h3 class="stat-number">5</h3>
+            <p>Universités Partenaires</p>
+          </div>
+          <div class="stat-card">
+            <h3 class="stat-number">50+</h3>
+            <p>Activités par Année</p>
+          </div>
+          <div class="stat-card">
+            <h3 class="stat-number">100%</h3>
+            <p>Engagement Communautaire</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION ACTIVITÉS -->
+    <section id="activites" class="activites">
+      <div class="container">
+        <h2>Nos Activités</h2>
+        <div class="activites-grid">
+          <div class="activite-card">
+            <div class="activite-icon">🎤</div>
+            <h3>Conférences</h3>
+            <p>
+              Des experts partagent leurs connaissances et expériences avec nos
+              étudiants.
+            </p>
+          </div>
+          <div class="activite-card">
+            <div class="activite-icon">💬</div>
+            <h3>Débats</h3>
+            <p>
+              Discussions enrichissantes sur des sujets d'actualité et d'intérêt
+              commun.
+            </p>
+          </div>
+          <div class="activite-card">
+            <div class="activite-icon">🎉</div>
+            <h3>Événements</h3>
+            <p>
+              Moments de détente, de partage et de convivialité entre étudiants.
+            </p>
+          </div>
+          <div class="activite-card">
+            <div class="activite-icon">📚</div>
+            <h3>Formations</h3>
+            <p>
+              Ateliers et formations pour développer les compétences
+              professionnelles.
+            </p>
+          </div>
+          <div class="activite-card">
+            <div class="activite-icon">🤝</div>
+            <h3>Réseautage</h3>
+            <p>
+              Créer des connexions professionnelles et construire un réseau
+              solide.
+            </p>
+          </div>
+          <div class="activite-card">
+            <div class="activite-icon">🏆</div>
+            <h3>Compétitions</h3>
+            <p>
+              Concours et défis pour encourager l'innovation et la créativité.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION MEMBRES -->
+    <section id="membres" class="membres">
+      <div class="container">
+        <h2>Notre Bureau Exécutif</h2>
+        <div class="membres-grid">
+          <div class="membre-card">
+            <div class="membre-photo">👨‍💼</div>
+            <h3>Président</h3>
+            <p>Leadership et Vision</p>
+            <span class="role">À désigner</span>
+          </div>
+          <div class="membre-card">
+            <div class="membre-photo">👩‍💼</div>
+            <h3>Vice-Présidente</h3>
+            <p>Soutien et Coordination</p>
+            <span class="role">À désigner</span>
+          </div>
+          <div class="membre-card">
+            <div class="membre-photo">📋</div>
+            <h3>Secrétaire</h3>
+            <p>Communication</p>
+            <span class="role">À désigner</span>
+          </div>
+          <div class="membre-card">
+            <div class="membre-photo">💰</div>
+            <h3>Trésorier</h3>
+            <p>Gestion Financière</p>
+            <span class="role">À désigner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>U.U.P.T</h4>
+            <p>Union des Universités Privées de Thiès</p>
+          </div>
+          <div class="footer-section">
+            <h4>Contacts</h4>
+            <p>📧 Email: <a href="mailto:info@uupt.sn">info@uupt.sn</a></p>
+            <p>📱 Téléphone: +221 77 XXX XXXX</p>
+          </div>
+          <div class="footer-section">
+            <h4>Réseaux Sociaux</h4>
+            <div class="social-links">
+              <a href="#" class="social">📘 Facebook</a>
+              <a href="#" class="social">🐦 Twitter</a>
+              <a href="#" class="social">📷 Instagram</a>
+              <a href="#" class="social">💼 LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 U.U.P.T - Union des Universités Privées de Thiès. Tous
+            droits réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Connexion</h2>
+        <form onsubmit="handleLogin(event)">
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Mot de passe" required />
+          <select
+            name="role"
+            style="
+              padding: 10px 12px;
+              border: 1px solid var(--accent-color);
+              border-radius: 5px;
+              background-color: var(--primary-color);
+              color: white;
+              font-size: 14px;
+              margin: 15px 0;
+            "
+          >
+            <option value="membre">👥 Membre</option>
+            <option value="bureau">📋 Bureau</option>
+            <option value="president">👑 Président</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Se Connecter</button>
+        </form>
+        <p>Pas encore membre? <a href="#">Inscrivez-vous</a></p>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

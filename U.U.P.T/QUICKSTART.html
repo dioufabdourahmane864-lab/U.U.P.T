@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guide de Démarrage - U.U.P.T</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0a1931 0%, #1e3a5f 100%);
+        color: white;
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: rgba(10, 25, 49, 0.8);
+        padding: 40px;
+        border-radius: 10px;
+        border-left: 4px solid #ff6b35;
+      }
+
+      h1 {
+        color: #ff6b35;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        color: #ff6b35;
+        margin-top: 30px;
+        border-bottom: 2px solid #ff6b35;
+        padding-bottom: 10px;
+      }
+
+      h3 {
+        color: #ffa366;
+      }
+
+      .quick-start {
+        background-color: rgba(255, 107, 53, 0.1);
+        padding: 20px;
+        border-radius: 5px;
+        margin: 20px 0;
+        border-left: 4px solid #ff6b35;
+      }
+
+      .credentials {
+        background-color: rgba(30, 58, 95, 0.5);
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: monospace;
+      }
+
+      .navigation {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .nav-item {
+        background-color: rgba(255, 107, 53, 0.1);
+        padding: 15px;
+        border-radius: 5px;
+        border: 1px solid #ff6b35;
+      }
+
+      .nav-item h4 {
+        margin: 0 0 10px 0;
+        color: #ff6b35;
+      }
+
+      .nav-item a {
+        color: #ffa366;
+        text-decoration: none;
+      }
+
+      .nav-item a:hover {
+        color: #ff6b35;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .feature {
+        background-color: rgba(30, 58, 95, 0.5);
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 3px solid #ff6b35;
+      }
+
+      .feature h4 {
+        margin: 0 0 8px 0;
+        color: #ff6b35;
+      }
+
+      .feature p {
+        margin: 0;
+        font-size: 14px;
+        color: #aaa;
+      }
+
+      .code-block {
+        background-color: #0a1931;
+        border: 1px solid #ff6b35;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        margin: 10px 0;
+      }
+
+      .code-block code {
+        color: #ffa366;
+        font-family: monospace;
+        font-size: 12px;
+      }
+
+      .button {
+        display: inline-block;
+        background-color: #ff6b35;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 10px 5px 10px 0;
+        transition: background-color 0.3s;
+      }
+
+      .button:hover {
+        background-color: #ff5722;
+      }
+
+      .button-secondary {
+        background-color: transparent;
+        border: 1px solid #ff6b35;
+        color: #ff6b35;
+      }
+
+      .button-secondary:hover {
+        background-color: #ff6b35;
+        color: white;
+      }
+
+      .steps {
+        list-style: none;
+        padding: 0;
+      }
+
+      .steps li {
+        background-color: rgba(30, 58, 95, 0.5);
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border-left: 4px solid #ff6b35;
+      }
+
+      .steps li strong {
+        color: #ff6b35;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #ff6b35;
+        color: #aaa;
+        font-size: 12px;
+      }
+
+      @media (max-width: 768px) {
+        .navigation,
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🚀 Guide de Démarrage Rapide - U.U.P.T</h1>
+
+      <div class="quick-start">
+        <h3>✨ Bienvenue sur U.U.P.T!</h3>
+        <p>
+          Vous avez une plateforme web complète et fonctionnelle pour gérer
+          l'Union des Universités Privées de Thiès. Ce guide vous aidera à
+          commencer rapidement.
+        </p>
+      </div>
+
+      <h2>📌 Démarrage en 3 Étapes</h2>
+
+      <ol class="steps">
+        <li>
+          <strong>Ouvrez index.html</strong>
+          <p>
+            Ouvrez le fichier index.html dans votre navigateur web pour accéder
+            à la page d'accueil de la plateforme.
+          </p>
+        </li>
+        <li>
+          <strong>Cliquez sur "Connexion"</strong>
+          <p>
+            Cliquez sur le bouton "Connexion" en haut à droite pour ouvrir le
+            formulaire d'authentification.
+          </p>
+        </li>
+        <li>
+          <strong>Choisissez votre rôle et connectez-vous</strong>
+          <p>
+            Sélectionnez un rôle (Membre, Bureau ou Président) et entrez les
+            identifiants fournis ci-dessous.
+          </p>
+        </li>
+      </ol>
+
+      <h2>🔐 Identifiants de Test</h2>
+
+      <h3>Option 1: Connexion en tant que Membre</h3>
+      <div class="credentials">
+        Email: <strong>membre@uupt.sn</strong><br />
+        Mot de passe: <strong>membre123</strong><br />
+        Rôle: <strong>Membre</strong><br />
+        <br />
+        Accès: Dashboard personnel et fonctionnalités générales
+      </div>
+
+      <h3>Option 2: Connexion en tant que Bureau</h3>
+      <div class="credentials">
+        Email: <strong>bureau@uupt.sn</strong><br />
+        Mot de passe: <strong>bureau123</strong><br />
+        Rôle: <strong>Bureau</strong><br />
+        <br />
+        Accès: Gestion du bureau exécutif et modération
+      </div>
+
+      <h3>Option 3: Connexion en tant que Président</h3>
+      <div class="credentials">
+        Email: <strong>president@uupt.sn</strong><br />
+        Mot de passe: <strong>president123</strong><br />
+        Rôle: <strong>Président</strong><br />
+        <br />
+        Accès: Panneau administrateur complet
+      </div>
+
+      <h2>📱 Navigation Principale</h2>
+
+      <div class="navigation">
+        <div class="nav-item">
+          <h4>🏠 Accueil</h4>
+          <p>Page d'accueil avec présentation générale</p>
+          <a href="index.html">Aller à l'accueil →</a>
+        </div>
+        <div class="nav-item">
+          <h4>📊 Dashboard</h4>
+          <p>Tableau de bord personnel (après connexion)</p>
+          <a href="dashboard.html">Aller au dashboard →</a>
+        </div>
+        <div class="nav-item">
+          <h4>🎉 Activités</h4>
+          <p>Calendrier et événements interactifs</p>
+          <a href="activites.html">Voir les activités →</a>
+        </div>
+        <div class="nav-item">
+          <h4>🏫 Universités</h4>
+          <p>Liste des universités partenaires</p>
+          <a href="universites.html">Voir les universités →</a>
+        </div>
+        <div class="nav-item">
+          <h4>👑 Panneau Président</h4>
+          <p>Admin complet (Président uniquement)</p>
+          <a href="president.html">Accès président →</a>
+        </div>
+        <div class="nav-item">
+          <h4>📋 Bureau</h4>
+          <p>Gestion du bureau exécutif</p>
+          <a href="bureau.html">Gestion bureau →</a>
+        </div>
+      </div>
+
+      <h2>✨ Fonctionnalités Principales</h2>
+
+      <div class="features">
+        <div class="feature">
+          <h4>📝 Publications</h4>
+          <p>Créez et partagez du contenu avec votre communauté</p>
+        </div>
+        <div class="feature">
+          <h4>👍 Votes</h4>
+          <p>Votez sur les publications et participez aux décisions</p>
+        </div>
+        <div class="feature">
+          <h4>💬 Messagerie</h4>
+          <p>Communiquez en privé avec les autres membres</p>
+        </div>
+        <div class="feature">
+          <h4>📅 Événements</h4>
+          <p>Participez aux activités et conférences</p>
+        </div>
+        <div class="feature">
+          <h4>🔐 Rôles</h4>
+          <p>Différents niveaux d'accès selon votre statut</p>
+        </div>
+        <div class="feature">
+          <h4>📊 Statistiques</h4>
+          <p>Consultez les données et rapports</p>
+        </div>
+      </div>
+
+      <h2>🎯 Ce Que Vous Pouvez Faire</h2>
+
+      <h3>En tant que Membre 👥</h3>
+      <ul>
+        <li>✅ Accéder au tableau de bord personnel</li>
+        <li>✅ Créer et partager des publications</li>
+        <li>✅ Voter sur les publications</li>
+        <li>✅ Participer aux activités</li>
+        <li>✅ Envoyer des messages privés</li>
+        <li>✅ Consulter les statistiques</li>
+      </ul>
+
+      <h3>En tant que Bureau 📋</h3>
+      <ul>
+        <li>✅ Accès aux fonctionnalités des membres</li>
+        <li>✅ Gérer les activités et événements</li>
+        <li>✅ Modérer les publications</li>
+        <li>✅ Gérer les tâches du bureau</li>
+        <li>✅ Voir les rapports limités</li>
+      </ul>
+
+      <h3>En tant que Président 👑</h3>
+      <ul>
+        <li>✅ Accès complet à la plateforme</li>
+        <li>✅ Gérer tous les utilisateurs</li>
+        <li>✅ Supprimer du contenu inapproprié</li>
+        <li>✅ Assigner des rôles</li>
+        <li>✅ Consulter les statistiques complètes</li>
+        <li>✅ Gérer la composition du bureau</li>
+      </ul>
+
+      <h2>📚 Documentation</h2>
+
+      <div class="quick-start">
+        <h3>Pour Plus d'Informations</h3>
+        <p>Consultez les fichiers de documentation suivants:</p>
+        <ul>
+          <li><strong>README.md</strong> - Guide complet de la plateforme</li>
+          <li>
+            <strong>IMPLEMENTATION.md</strong> - Guide d'implémentation et
+            dépannage
+          </li>
+          <li><strong>QUICKSTART.html</strong> - Ce fichier</li>
+        </ul>
+      </div>
+
+      <h2>🔧 Dépannage</h2>
+
+      <h3>Q: Les données disparaissent après actualisation?</h3>
+      <p>
+        R: C'est normal! Les données sont stockées localement dans votre
+        navigateur. Elles sont préservées jusqu'à ce que vous vidiez votre
+        cache.
+      </p>
+
+      <h3>Q: Comment se connecter avec un autre rôle?</h3>
+      <p>
+        R: Cliquez sur "Déconnexion" depuis le menu, puis reconnectez-vous avec
+        un autre rôle.
+      </p>
+
+      <h3>Q: Les styles ne s'appliquent pas correctement?</h3>
+      <p>
+        R: Assurez-vous que style.css est dans le même dossier que les fichiers
+        HTML.
+      </p>
+
+      <h2>🚀 Prochaines Étapes</h2>
+
+      <ol class="steps">
+        <li>
+          <strong>Explorez toutes les pages</strong>
+          <p>Visitez chaque page pour vous familiariser avec l'interface</p>
+        </li>
+        <li>
+          <strong>Testez les fonctionnalités</strong>
+          <p>Créez une publication, votez, envoyez un message</p>
+        </li>
+        <li>
+          <strong>Essayez différents rôles</strong>
+          <p>
+            Testez avec un compte président pour voir l'accès administrateur
+          </p>
+        </li>
+        <li>
+          <strong>Consultez la documentation</strong>
+          <p>Lisez README.md et IMPLEMENTATION.md pour plus de détails</p>
+        </li>
+      </ol>
+
+      <h2>💡 Conseils d'Utilisation</h2>
+
+      <div class="quick-start">
+        <ul>
+          <li>
+            ✨ Utilisez le menu "Activités" pour voir le calendrier interactif
+          </li>
+          <li>
+            ✨ Consultez "Universités" pour les informations des partenaires
+          </li>
+          <li>✨ Accédez à votre Dashboard pour voir vos publications</li>
+          <li>✨ Utilisez la Messagerie pour communiquer en privé</li>
+          <li>
+            ✨ Les Présidents ont accès à un panneau administrateur complet
+          </li>
+        </ul>
+      </div>
+
+      <h2>📞 Support</h2>
+
+      <div class="quick-start">
+        <p>Pour toute question ou problème:</p>
+        <ul>
+          <li>📧 Email: <strong>info@uupt.sn</strong></li>
+          <li>📱 Téléphone: <strong>+221 77 XXX XXXX</strong></li>
+          <li>🌐 Site: Consultez le footer pour les réseaux sociaux</li>
+        </ul>
+      </div>
+
+      <div style="text-align: center; margin-top: 30px">
+        <a href="index.html" class="button">🏠 Aller à l'Accueil</a>
+        <a href="dashboard.html" class="button button-secondary"
+          >📊 Aller au Dashboard</a
+        >
+      </div>
+
+      <div class="footer">
+        <p>U.U.P.T Platform v2.0 | Dernière mise à jour: May 9, 2026</p>
+        <p>Plateforme moderne pour l'Union des Universités Privées de Thiès</p>
+      </div>
+    </div>
+  </body>
+</html>

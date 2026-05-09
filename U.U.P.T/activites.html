@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activités - U.U.P.T</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .activities-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .activities-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .calendar {
+        background-color: var(--secondary-color);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        margin-bottom: 40px;
+      }
+
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .calendar-header button {
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+      }
+
+      .calendar-day {
+        background-color: var(--primary-color);
+        padding: 15px;
+        text-align: center;
+        border-radius: 5px;
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .calendar-day:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-5px);
+      }
+
+      .calendar-day.today {
+        border: 2px solid var(--accent-color);
+        font-weight: bold;
+      }
+
+      .calendar-day.other-month {
+        opacity: 0.5;
+      }
+
+      .day-number {
+        color: var(--accent-color);
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .day-event {
+        font-size: 11px;
+        color: #fff;
+        background-color: rgba(255, 107, 53, 0.3);
+        padding: 2px 5px;
+        border-radius: 3px;
+        margin-top: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .activities-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .activity-card {
+        background-color: var(--secondary-color);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: var(--transition);
+        border: 2px solid transparent;
+      }
+
+      .activity-card:hover {
+        border-color: var(--accent-color);
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+      }
+
+      .activity-date {
+        background-color: var(--accent-color);
+        padding: 15px;
+        text-align: center;
+        color: white;
+      }
+
+      .activity-date-day {
+        font-size: 32px;
+        font-weight: bold;
+      }
+
+      .activity-date-month {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .activity-content {
+        padding: 20px;
+      }
+
+      .activity-type {
+        display: inline-block;
+        background-color: rgba(255, 107, 53, 0.2);
+        color: var(--accent-color);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+
+      .activity-title {
+        font-size: 20px;
+        margin: 10px 0;
+        color: white;
+      }
+
+      .activity-info {
+        display: flex;
+        gap: 15px;
+        margin: 15px 0;
+        font-size: 14px;
+        color: #aaa;
+      }
+
+      .activity-info-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .activity-description {
+        color: #ccc;
+        margin: 15px 0;
+        line-height: 1.6;
+      }
+
+      .activity-participants {
+        background-color: rgba(255, 107, 53, 0.1);
+        padding: 10px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      .activity-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .activity-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: bold;
+      }
+
+      .btn-participate {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+      .btn-participate:hover {
+        background-color: #ff5722;
+      }
+
+      .btn-share {
+        background-color: var(--secondary-color);
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+      }
+
+      .btn-share:hover {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+      .filter-section {
+        margin-bottom: 30px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 8px 15px;
+        border: 2px solid var(--secondary-color);
+        background-color: transparent;
+        color: white;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        border-color: var(--accent-color);
+        background-color: var(--accent-color);
+      }
+
+      @media (max-width: 768px) {
+        .calendar-grid {
+          grid-template-columns: repeat(7, 1fr);
+          gap: 5px;
+        }
+
+        .calendar-day {
+          padding: 8px;
+          min-height: 60px;
+          font-size: 12px;
+        }
+
+        .day-number {
+          font-size: 12px;
+        }
+
+        .day-event {
+          font-size: 9px;
+        }
+
+        .activities-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img
+            src="WhatsApp Image 2026-05-08 at 22.00.18.jpeg"
+            alt="Logo U.U.P.T"
+          />
+          <div class="logo-text">
+            <h1>U.U.P.T</h1>
+            <p>Calendrier des Activités</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Accueil</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="activites.html">Activités</a>
+          <a href="universites.html">Universités</a>
+        </nav>
+        <div class="header-right">
+          <button
+            class="btn-connexion"
+            data-role="logged-in"
+            onclick="logout()"
+            style="display: none"
+          >
+            Déconnexion
+          </button>
+          <button
+            class="btn-connexion"
+            data-role="guest"
+            onclick="openLoginModal()"
+          >
+            Connexion
+          </button>
+          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="activities-container">
+      <div class="activities-header">
+        <h2>🎉 Événements et Activités</h2>
+        <p>Découvrez tous les événements organisés par l'U.U.P.T</p>
+      </div>
+
+      <!-- CALENDRIER -->
+      <div class="calendar">
+        <div class="calendar-header">
+          <button onclick="previousMonth()">← Précédent</button>
+          <h3 id="calendar-month">Mai 2024</h3>
+          <button onclick="nextMonth()">Suivant →</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+
+      <!-- FILTRES -->
+      <div class="filter-section">
+        <button class="filter-btn active" onclick="filterActivities('all')">
+          Tous
+        </button>
+        <button class="filter-btn" onclick="filterActivities('conference')">
+          🎤 Conférences
+        </button>
+        <button class="filter-btn" onclick="filterActivities('debate')">
+          💬 Débats
+        </button>
+        <button class="filter-btn" onclick="filterActivities('event')">
+          🎉 Événements
+        </button>
+        <button class="filter-btn" onclick="filterActivities('formation')">
+          📚 Formations
+        </button>
+      </div>
+
+      <!-- LISTE DES ACTIVITÉS -->
+      <h3 style="margin-bottom: 20px">Prochains Événements</h3>
+      <div class="activities-list" id="activities-list"></div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Connexion</h2>
+        <form onsubmit="handleLogin(event)">
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Mot de passe" required />
+          <select name="role">
+            <option value="membre">Membre</option>
+            <option value="bureau">Bureau</option>
+            <option value="president">Président</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Se Connecter</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script>
+      const activities = [
+        {
+          id: 1,
+          title: "Conférence: Innovation Technologique",
+          type: "conference",
+          date: new Date(2024, 4, 15),
+          time: "14:00",
+          location: "Amphithéâtre ISM",
+          participants: 250,
+          description:
+            "Une conférence sur les dernières innovations technologiques et leur impact sur l'éducation.",
+          icon: "🎤",
+        },
+        {
+          id: 2,
+          title: "Débat: L'Avenir de l'Éducation",
+          type: "debate",
+          date: new Date(2024, 4, 18),
+          time: "16:00",
+          location: "Salle de Conférence ISM",
+          participants: 150,
+          description:
+            "Débat entre des experts en éducation sur les défis et opportunités futures.",
+          icon: "💬",
+        },
+        {
+          id: 3,
+          title: "Soirée Intégration",
+          type: "event",
+          date: new Date(2024, 4, 22),
+          time: "19:00",
+          location: "Jardin ISM",
+          participants: 400,
+          description:
+            "Une soirée festive pour favoriser l'intégration et la convivialité entre étudiants.",
+          icon: "🎉",
+        },
+        {
+          id: 4,
+          title: "Formation: Communication Professionnelle",
+          type: "formation",
+          date: new Date(2024, 4, 25),
+          time: "10:00",
+          location: "Laboratoire ISM",
+          participants: 80,
+          description:
+            "Atelier pratique sur les techniques de communication professionnelle.",
+          icon: "📚",
+        },
+      ];
+
+      let currentDate = new Date();
+      let filteredType = "all";
+
+      function generateCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        const startingDayOfWeek = firstDay.getDay();
+
+        const monthNames = [
+          "Janvier",
+          "Février",
+          "Mars",
+          "Avril",
+          "Mai",
+          "Juin",
+          "Juillet",
+          "Août",
+          "Septembre",
+          "Octobre",
+          "Novembre",
+          "Décembre",
+        ];
+
+        document.getElementById("calendar-month").textContent =
+          `${monthNames[month]} ${year}`;
+
+        const calendarGrid = document.getElementById("calendar-grid");
+        calendarGrid.innerHTML = "";
+
+        // Jours de la semaine
+        const dayNames = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+        dayNames.forEach((day) => {
+          const dayHeader = document.createElement("div");
+          dayHeader.style.cssText =
+            "font-weight: bold; text-align: center; color: var(--accent-color); padding: 10px;";
+          dayHeader.textContent = day;
+          calendarGrid.appendChild(dayHeader);
+        });
+
+        // Jours du mois précédent
+        for (let i = startingDayOfWeek; i > 0; i--) {
+          const emptyDay = document.createElement("div");
+          emptyDay.className = "calendar-day other-month";
+          emptyDay.textContent = new Date(year, month, -i + 1).getDate();
+          calendarGrid.appendChild(emptyDay);
+        }
+
+        // Jours du mois
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dayDiv = document.createElement("div");
+          dayDiv.className = "calendar-day";
+
+          const currentDayDate = new Date(year, month, day);
+          if (currentDayDate.toDateString() === new Date().toDateString()) {
+            dayDiv.classList.add("today");
+          }
+
+          const dayNumber = document.createElement("div");
+          dayNumber.className = "day-number";
+          dayNumber.textContent = day;
+          dayDiv.appendChild(dayNumber);
+
+          // Ajouter les événements du jour
+          const dayActivities = activities.filter(
+            (a) =>
+              a.date.getDate() === day &&
+              a.date.getMonth() === month &&
+              a.date.getFullYear() === year,
+          );
+
+          dayActivities.forEach((activity) => {
+            const eventDiv = document.createElement("div");
+            eventDiv.className = "day-event";
+            eventDiv.textContent =
+              activity.icon + " " + activity.title.substring(0, 15);
+            dayDiv.appendChild(eventDiv);
+          });
+
+          dayDiv.onclick = () => showDayActivities(currentDayDate);
+          calendarGrid.appendChild(dayDiv);
+        }
+
+        // Jours du mois suivant
+        const totalCells = calendarGrid.children.length - 7; // -7 pour les noms des jours
+        const remainingCells = 42 - totalCells;
+        for (let day = 1; day <= remainingCells; day++) {
+          const emptyDay = document.createElement("div");
+          emptyDay.className = "calendar-day other-month";
+          emptyDay.textContent = day;
+          calendarGrid.appendChild(emptyDay);
+        }
+      }
+
+      function previousMonth() {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        generateCalendar();
+      }
+
+      function nextMonth() {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        generateCalendar();
+      }
+
+      function filterActivities(type) {
+        filteredType = type;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+        displayActivities();
+      }
+
+      function displayActivities() {
+        const filtered =
+          filteredType === "all"
+            ? activities
+            : activities.filter((a) => a.type === filteredType);
+
+        const listDiv = document.getElementById("activities-list");
+        listDiv.innerHTML = "";
+
+        filtered.forEach((activity) => {
+          const date = activity.date.toLocaleDateString("fr-FR");
+          const html = `
+                    <div class="activity-card">
+                        <div class="activity-date">
+                            <div class="activity-date-day">${activity.date.getDate()}</div>
+                            <div class="activity-date-month">${["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"][activity.date.getMonth()]}</div>
+                        </div>
+                        <div class="activity-content">
+                            <span class="activity-type">${activity.icon}</span>
+                            <h3 class="activity-title">${activity.title}</h3>
+                            <div class="activity-info">
+                                <div class="activity-info-item">⏰ ${activity.time}</div>
+                                <div class="activity-info-item">📍 ${activity.location}</div>
+                            </div>
+                            <p class="activity-description">${activity.description}</p>
+                            <div class="activity-participants">
+                                👥 ${activity.participants} participants inscrits
+                            </div>
+                            <div class="activity-actions">
+                                <button class="activity-btn btn-participate" onclick="participateActivity(${activity.id})">Participer</button>
+                                <button class="activity-btn btn-share" onclick="shareActivity(${activity.id})">📤 Partager</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          listDiv.innerHTML += html;
+        });
+      }
+
+      function showDayActivities(date) {
+        const dayActivities = activities.filter(
+          (a) => a.date.toDateString() === date.toDateString(),
+        );
+        if (dayActivities.length === 0) {
+          alert("Aucun événement ce jour");
+        } else {
+          console.log("Événements:", dayActivities);
+        }
+      }
+
+      function participateActivity(activityId) {
+        if (!auth.isLoggedIn()) {
+          showNotification("Connectez-vous pour participer", "warning");
+          return;
+        }
+        showNotification("Inscription confirmée!", "success");
+      }
+
+      function shareActivity(activityId) {
+        showNotification("Activité partagée!", "success");
+      }
+
+      // Initialiser le calendrier
+      document.addEventListener("DOMContentLoaded", () => {
+        generateCalendar();
+        displayActivities();
+      });
+    </script>
+  </body>
+</html>
